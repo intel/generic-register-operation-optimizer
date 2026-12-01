@@ -154,11 +154,7 @@ struct mmio_bus {
 
         auto iaddr = detail::convert_addr<std::uintptr_t>(addr);
 
-        if constexpr ((Mask | IdMask) ==
-                      std::numeric_limits<base_type>::max()) {
-            return async::just(static_cast<base_type>(value | IdValue)) |
-                   iface::template store<base_type>(iaddr);
-        } else if constexpr (!detail::mp_empty<subword_candidates>::value) {
+        if constexpr (!detail::mp_empty<subword_candidates>::value) {
             using subword = detail::mp_first<subword_candidates>;
             using subword_t = typename subword::subword_t;
 
@@ -170,6 +166,10 @@ struct mmio_bus {
             return async::just(subword_write_val) |
                    iface::template store<subword_t>(subword_addr);
 
+        } else if constexpr ((Mask | IdMask) ==
+                             std::numeric_limits<base_type>::max()) {
+            return async::just(static_cast<base_type>(value | IdValue)) |
+                   iface::template store<base_type>(iaddr);
         } else {
             return iface::template load<base_type>(iaddr) |
                    async::then([=](base_type old) {
