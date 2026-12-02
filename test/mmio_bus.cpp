@@ -354,3 +354,18 @@ TEST_CASE("64-bit register write", "[mmio_bus]") {
         CHECK(reg64 == 0xbeef'cafe'89ab'cdefu);
     }
 }
+
+TEST_CASE("8-bit register write", "[mmio_bus]") {
+    auto addr = stdx::bit_cast<std::uintptr_t>(&reg32);
+
+    reg32 = 0xffff'ffa5u;
+    iface::num_stores = {};
+    iface::num_loads = {};
+
+    SECTION("mask covers the whole register") {
+        CHECK(bus::write<"", std::uint8_t{0xffu}, std::uint8_t{}, std::uint8_t{}>( addr, std::uint8_t{0x38u}) | async::sync_wait());
+        CHECK(iface::num_stores == 1);
+        CHECK(iface::num_loads == 0);
+        CHECK(reg32 == 0xffff'ff38u);
+  }
+}
