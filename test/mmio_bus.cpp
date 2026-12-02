@@ -13,7 +13,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <iostream>
 
 namespace {
 uint32_t reg32{};
@@ -367,7 +366,6 @@ TEST_CASE("8-bit register write", "[mmio_bus]") {
         CHECK(bus::write<"", std::uint8_t{0xffu}, std::uint8_t{}, std::uint8_t{}>( addr, std::uint8_t{0x38u}) | async::sync_wait());
         CHECK(iface::num_stores == 1);
         CHECK(iface::num_loads == 0);
-        std::cout << std::hex << static_cast<int>(reg32) << "\n";
         CHECK(reg32 == 0xffff'ff38u);
   }
 }
