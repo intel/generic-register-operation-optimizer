@@ -166,6 +166,10 @@ struct mmio_bus {
             return async::just(subword_write_val) |
                    iface::template store<subword_t>(subword_addr);
 
+        } else if constexpr ((Mask | IdMask) ==
+                             std::numeric_limits<base_type>::max()) {
+            return async::just(static_cast<base_type>(value | IdValue)) |
+                   iface::template store<base_type>(iaddr);
         } else {
             return iface::template load<base_type>(iaddr) |
                    async::then([=](base_type old) {
