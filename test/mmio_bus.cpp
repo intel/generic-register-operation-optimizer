@@ -363,9 +363,12 @@ TEST_CASE("8-bit register write", "[mmio_bus]") {
     iface::num_loads = {};
 
     SECTION("mask covers the whole register") {
-        CHECK(bus::write<"", std::uint8_t{0xffu}, std::uint8_t{}, std::uint8_t{}>( addr, std::uint8_t{0x38u}) | async::sync_wait());
+        CHECK(
+            bus::write<"", std::uint8_t{0xffu}, std::uint8_t{}, std::uint8_t{}>(
+                addr, std::uint8_t{0x38u}) |
+            async::sync_wait());
         CHECK(iface::num_stores == 1);
         CHECK(iface::num_loads == 0);
         CHECK(reg32 == 0xffff'ff38u);
-  }
+    }
 }
