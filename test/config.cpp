@@ -170,6 +170,14 @@ TEST_CASE("all fields inside a register with fields and subfields",
                        boost::mp11::mp_list<SubF00, SubF01, F1>>);
 }
 
+TEST_CASE("get field and register width", "[config]") {
+    using namespace groov::literals;
+    using F70 = groov::field<"field70", std::uint32_t, 7, 0>;
+    using R = groov::reg<"reg", std::uint32_t, 0, groov::w::replace, F70>;
+    STATIC_CHECK(F70::width == 8);
+    STATIC_CHECK(R::width == 32);
+}
+
 namespace {
 struct be_bus {
     struct sender {

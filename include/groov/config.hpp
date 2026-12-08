@@ -118,6 +118,9 @@ struct field : named_container<Name, SubFields...> {
         detail::compute_identity_value<write_fn_t, RegType,
                                        identity_mask<RegType>>();
 
+    constexpr static std::size_t width =
+        std::integral_constant<std::size_t, Msb - Lsb + 1>{};
+
     template <std::unsigned_integral RegType>
     constexpr static auto extract(RegType value) -> type_t {
         return static_cast<type_t>((value & mask<RegType>) >> Lsb);

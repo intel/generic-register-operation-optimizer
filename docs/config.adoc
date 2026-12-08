@@ -47,6 +47,11 @@ within a register.
 Both registers and fields expose a `mask` that indicates their bit extent. For
 registers, this is equivalent to the maximum value of their `type_t`.
 
+=== Width
+
+Both registers and fields expose a `width` that indicates their size in bits.
+For registers, this is the number of bits in their `type_t`.
+
 === Extract and insert
 
 Both registers and fields implement `extract` and `insert` operations.
